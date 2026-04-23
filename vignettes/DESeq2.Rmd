@@ -69,6 +69,44 @@ samples, here, that we want to measure the effect of the condition,
 controlling for batch differences. The two factor variables `batch`
 and `condition` should  be columns of `coldata`. 
 
+Alternatively, in case you do not have the necessary data to run the 
+quickStart chunk, you may execute first the following additional chunk 
+named dataCreation. This will allow you to proceed running the rest 
+of the code.
+
+```{r dataCreation, eval=FALSE}}
+# Minimal reproducible example
+
+# Load library
+library(DESeq2)
+
+# Simulated count matrix (genes x samples)
+set.seed(1996)
+cts <- matrix(
+  rnbinom(1000, mu = 100, size = 1),
+  ncol = 6
+)
+
+# Assign gene names and sample names
+rownames(cts) <- paste0("gene", 1:nrow(cts))
+colnames(cts) <- paste0("sample", 1:ncol(cts))
+
+# Sample metadata
+coldata <- data.frame(
+  row.names = colnames(cts),
+  condition = factor(c("control", "control", "control", "treated", "treated", "treated")),
+  batch = factor(c("A", "A", "B", "A", "B", "B"))
+)
+
+# Create DESeq dataset
+dds <- DESeqDataSetFromMatrix(
+  countData = cts,
+  colData = coldata,
+  design = ~ batch + condition
+)
+
+```
+
 ```{r quickStart, eval=FALSE}
 dds <- DESeqDataSetFromMatrix(countData = cts,
                               colData = coldata,
