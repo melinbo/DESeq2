@@ -316,6 +316,12 @@ construct artificial condition labels for demonstration.
 ```{r txiSetup}
 library("tximport")
 library("readr")
+if (!requireNamespace("tximportData", quietly = TRUE)) {
+    if (!requireNamespace("BiocManager", quietly = TRUE))
+        install.packages("BiocManager")   
+    BiocManager::install("tximportData")
+}
+library(tximportData)
 library("tximportData")
 dir <- system.file("extdata", package="tximportData")
 samples <- read.table(file.path(dir,"samples.txt"), header=TRUE)
